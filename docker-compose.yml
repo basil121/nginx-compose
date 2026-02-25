@@ -1,0 +1,17 @@
+
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: mon-nginx-compose
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+    restart: unless-stopped
+
+  whoami:
+    image: traefik/whoami
+    container_name: mon-whoami
+    ports:
+      - "8081:80"
